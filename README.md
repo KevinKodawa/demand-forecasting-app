@@ -10,7 +10,7 @@ Given a product's price, discount, competitor pricing, inventory, category, regi
 
 ## Highlights
 
-- **76,000 daily records** across 5 stores, 20 products and 5 categories (Jan 2022 – Jan 2024)
+- **76,000 daily records** (synthetic Kaggle dataset) across 5 stores, 20 products and 5 categories (Jan 2022 – Jan 2024)
 - **Feature engineering**: discounted price, price gap vs. competitor, month and weekday
 - **Leakage check**: `Units Sold` and `Units Ordered` correlate with demand (r = 0.83 and 0.51) but aren't known in advance, so they're excluded from training
 - **Hyperparameter tuning** with `RandomizedSearchCV` (3-fold CV, optimizing MAE)
@@ -74,6 +74,8 @@ streamlit run app.py       # opens the dashboard in your browser
 ```
 
 ## Dataset
+
+**Source:** [Retail Store Inventory and Demand Forecasting](https://www.kaggle.com/datasets/atomicd/retail-store-inventory-and-demand-forecasting) on Kaggle. It's a synthetic dataset that simulates daily store operations, including an epidemic flag modeled on the COVID-19 period.
 
 `data/demand_forecasting.csv` has 16 columns: `Date`, `Store ID`, `Product ID`, `Category`, `Region`, `Inventory Level`, `Units Sold`, `Units Ordered`, `Price`, `Discount`, `Weather Condition`, `Promotion`, `Competitor Pricing`, `Seasonality`, `Epidemic` and the target, `Demand`. It has no missing values and no duplicate rows.
 
