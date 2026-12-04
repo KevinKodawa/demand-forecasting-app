@@ -8,6 +8,14 @@ Given a product's price, discount, competitor pricing, inventory, category, regi
 
 ---
 
+## Workflow
+
+1. **Excel → CSV**: started from the raw Excel workbook (`data/inventory_demand_data.xlsx`) and converted it to CSV (`data/demand_forecasting.csv`) for analysis in Python.
+2. **Data audit and cleaning**: checked data types, missing values, duplicates and value ranges, and converted dates (`notebooks/01_eda.ipynb`).
+3. **Exploratory analysis**: charts of demand by category, weather, season, promotion and epidemic status.
+4. **Modeling**: a 6-feature baseline XGBoost model, then a tuned 14-feature model (`train_model.py`).
+5. **Deployment**: an interactive Streamlit app for predictions (`app.py`).
+
 ## Highlights
 
 - **76,000 daily records** (synthetic Kaggle dataset) across 5 stores, 20 products and 5 categories (Jan 2022 – Jan 2024)
@@ -47,7 +55,8 @@ Adding the engineered, calendar, weather, region and epidemic features cut RMSE 
 ├── train_model.py              # Full training pipeline → saves model to models/
 ├── requirements.txt
 ├── data/
-│   └── demand_forecasting.csv  # Raw dataset (76,000 rows)
+│   ├── inventory_demand_data.xlsx  # Original Excel workbook
+│   └── demand_forecasting.csv      # CSV version used for analysis (76,000 rows)
 ├── notebooks/
 │   ├── 01_eda.ipynb            # Exploratory data analysis and charts
 │   └── 02_baseline_model.ipynb # First 6-feature XGBoost model
@@ -77,7 +86,7 @@ streamlit run app.py       # opens the dashboard in your browser
 
 **Source:** [Retail Store Inventory and Demand Forecasting](https://www.kaggle.com/datasets/atomicd/retail-store-inventory-and-demand-forecasting) on Kaggle. It's a synthetic dataset that simulates daily store operations, including an epidemic flag modeled on the COVID-19 period.
 
-`data/demand_forecasting.csv` has 16 columns: `Date`, `Store ID`, `Product ID`, `Category`, `Region`, `Inventory Level`, `Units Sold`, `Units Ordered`, `Price`, `Discount`, `Weather Condition`, `Promotion`, `Competitor Pricing`, `Seasonality`, `Epidemic` and the target, `Demand`. It has no missing values and no duplicate rows.
+The data came as an Excel workbook (`data/inventory_demand_data.xlsx`), which was converted to `data/demand_forecasting.csv`. It has 16 columns: `Date`, `Store ID`, `Product ID`, `Category`, `Region`, `Inventory Level`, `Units Sold`, `Units Ordered`, `Price`, `Discount`, `Weather Condition`, `Promotion`, `Competitor Pricing`, `Seasonality`, `Epidemic` and the target, `Demand`. It has no missing values and no duplicate rows.
 
 ## Next steps
 
