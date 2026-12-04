@@ -1,5 +1,9 @@
 # Retail Demand Forecasting App
 
+[![Open in Streamlit](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://demand-forecasting-app-vytvzu6gjglggcetwhxikp.streamlit.app/)
+
+**Try the live app:** https://demand-forecasting-app-vytvzu6gjglggcetwhxikp.streamlit.app/
+
 Predicts daily product demand for retail stores using an **XGBoost** regression model, and serves the predictions through an interactive **Streamlit** dashboard.
 
 Given a product's price, discount, inventory level, promotion status, competitor price and category, the app returns the expected number of units demanded.
