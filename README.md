@@ -2,7 +2,7 @@
 
 Predicts daily product demand for retail stores using an **XGBoost** regression model, and serves the predictions through an interactive **Streamlit** dashboard.
 
-Given a product's price, discount, competitor pricing, inventory, category, region, weather, season, promotion status and whether an epidemic is in effect, the app returns the expected number of units demanded.
+Given a product's price, discount, inventory level, promotion status, competitor price and category, the app returns the expected number of units demanded.
 
 ![App screenshot](images/app_screenshot.png)
 
@@ -14,7 +14,7 @@ Given a product's price, discount, competitor pricing, inventory, category, regi
 2. **Data audit and cleaning**: checked data types, missing values, duplicates and value ranges, and converted dates (`notebooks/01_eda.ipynb`).
 3. **Exploratory analysis**: charts of demand by category, weather, season, promotion and epidemic status.
 4. **Modeling**: a 6-feature baseline XGBoost model, then a tuned 14-feature model (`train_model.py`).
-5. **Deployment**: an interactive Streamlit app for predictions (`app.py`).
+5. **Deployment**: an interactive Streamlit app for predictions (`app1.py`), deployed on Streamlit Community Cloud.
 
 ## Highlights
 
@@ -22,7 +22,7 @@ Given a product's price, discount, competitor pricing, inventory, category, regi
 - **Feature engineering**: discounted price, price gap vs. competitor, month and weekday
 - **Leakage check**: `Units Sold` and `Units Ordered` correlate with demand (r = 0.83 and 0.51) but aren't known in advance, so they're excluded from training
 - **Hyperparameter tuning** with `RandomizedSearchCV` (3-fold CV, optimizing MAE)
-- **Deployed model** in a Streamlit app that rebuilds the same features and encoders used in training
+- **Deployed model** in a Streamlit app that reuses the saved model and label encoders from training
 
 ## Results
 
@@ -51,9 +51,12 @@ Adding the engineered, calendar, weather, region and epidemic features cut RMSE 
 ## Project structure
 
 ```
-├── app.py                      # Streamlit dashboard
-├── train_model.py              # Full training pipeline → saves model to models/
-├── requirements.txt
+├── app1.py                     # Streamlit app (entry point for deployment)
+├── xgboost_demand_model.pkl    # Trained model loaded by app1.py
+├── label_encoders.pkl          # Category encoder loaded by app1.py
+├── app.py                      # Extended app for the 14-feature model
+├── train_model.py              # 14-feature training pipeline → saves to models/
+├── requirements.txt            # Pinned versions the model was saved with
 ├── data/
 │   ├── inventory_demand_data.xlsx  # Original Excel workbook
 │   └── demand_forecasting.csv      # CSV version used for analysis (76,000 rows)
@@ -63,7 +66,7 @@ Adding the engineered, calendar, weather, region and epidemic features cut RMSE 
 ├── docs/
 │   └── pipeline_walkthrough.md # Step-by-step explanation of the pipeline
 ├── images/                     # Charts and screenshot used in this README
-└── models/                     # Created by train_model.py (not committed)
+└── models/                     # Created by train_model.py
 ```
 
 ## Run it locally
@@ -78,9 +81,10 @@ python -m venv .venv
 
 pip install -r requirements.txt
 
-python train_model.py      # trains the model and saves it to models/ (a few minutes)
-streamlit run app.py       # opens the dashboard in your browser
+streamlit run app1.py      # opens the app in your browser
 ```
+
+To try the 14-feature model instead, run `python train_model.py` (a few minutes) and then `streamlit run app.py`.
 
 ## Dataset
 
@@ -93,7 +97,7 @@ The data came as an Excel workbook (`data/inventory_demand_data.xlsx`), which wa
 - **Time-based split**: train on earlier dates and test on later ones, for a more honest forecast evaluation than a random split.
 - **Lag features**: rolling averages of past demand per store and product.
 - **Prediction ranges**: quantile regression so the app shows a demand range, not just a single number.
-- **Deploy** the app on Streamlit Community Cloud.
+- **Upgrade the live app** to the 14-feature model from `train_model.py`.
 
 ## Tech stack
 
